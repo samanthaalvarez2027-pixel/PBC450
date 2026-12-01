@@ -1,0 +1,146 @@
+Last login: Tue Dec  1 09:29:16 on ttys000
+samanthaalvarez@Samanthas-MacBook-Air-249 ~ % ssh ctz6963@10.2.0.53
+ctz6963@10.2.0.53's password: 
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-164-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Dec  1 09:31:16 AM CST 2026
+
+  System load:    1.06               Temperature:           57.0 C
+  Usage of /home: 89.2% of 85.19TB   Processes:             1427
+  Memory usage:   55%                Users logged in:       12
+  Swap usage:     100%               IPv4 address for eno1: 10.2.0.53
+
+  => /home is using 89.2% of 85.19TB
+  => There is 1 zombie process.
+
+ * Canonical Workshop gives developers fast, composable, reproducible, and
+   secure developer environments that are perfect for agentic workflows.
+
+   https://ubuntu.com/workshop
+
+Expanded Security Maintenance for Applications is not enabled.
+
+43 updates can be applied immediately.
+6 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+49 additional security updates can be applied with ESM Apps.
+Learn more about enabling ESM Apps service at https://ubuntu.com/esm
+
+New release '24.04.5 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+1 updates could not be installed automatically. For more details,
+see /var/log/unattended-upgrades/unattended-upgrades.log
+
+*** System restart required ***
+Last login: Tue Dec  1 09:28:25 2026 from 10.80.5.48
+ctz6963@curie:~$ /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_F
+-bash: /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_F: No such file or directory
+ctz6963@curie:~$ cp /data/Classes/2026/PBC450/run_metagenomics_all.sh ~/
+ctz6963@curie:~$ bash run_metagenomics_all.sh
+[screen is terminating]
+[screen is terminating]
+ctz6963@curie:~$ scp -r
+ctz6963@10.2.0.53:/home/ctz6963/PBC450_metagenomics/results_16S/*html~Desktop
+usage: scp [-346ABCOpqRrsTv] [-c cipher] [-D sftp_server_path] [-F ssh_config]
+           [-i identity_file] [-J destination] [-l limit]
+           [-o ssh_option] [-P port] [-S program] source ... target
+-bash: ctz6963@10.2.0.53:/home/ctz6963/PBC450_metagenomics/results_16S/*html~Desktop: No such file or directory
+ctz6963@curie:~$ scp -r
+ctz6963@10.2.0.53:/home/[ctz6963]/PBC450_metagenomics/results_16S/*html
+~/Desktop
+usage: scp [-346ABCOpqRrsTv] [-c cipher] [-D sftp_server_path] [-F ssh_config]
+           [-i identity_file] [-J destination] [-l limit]
+           [-o ssh_option] [-P port] [-S program] source ... target
+-bash: ctz6963@10.2.0.53:/home/[ctz6963]/PBC450_metagenomics/results_16S/*html: No such file or directory
+-bash: /home/ctz6963/Desktop: No such file or directory
+ctz6963@curie:~$ scp -r
+ctz6963@10.2.0.53:/home/[ctz6963]/PBC450_metagenomics/results_16S/*html
+~/Desktop
+usage: scp [-346ABCOpqRrsTv] [-c cipher] [-D sftp_server_path] [-F ssh_config]
+           [-i identity_file] [-J destination] [-l limit]
+           [-o ssh_option] [-P port] [-S program] source ... target
+-bash: ctz6963@10.2.0.53:/home/[ctz6963]/PBC450_metagenomics/results_16S/*html: No such file or directory
+-bash: /home/ctz6963/Desktop: No such file or directory
+ctz6963@curie:~$ less run_metagenomics_all.sh
+ctz6963@curie:~$ screen -L nextflow run epi2me-labs/wf-16s \
+       --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/fastq_pass/ \
+       --classifier kraken2  \
+       --database_set ncbi_16s_18s \
+       --min_len 800 \
+       --max_len 2000  \
+       --out_dir results_16S \
+       -profile standard \
+       --sample_sheet /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/samples_template16S.csv \
+       --include_read_assignments
+[screen is terminating]
+ctz6963@curie:~$ cd
+ctz6963@curie:~$ cd ~/PBC450_metagenomics/
+ctz6963@curie:~/PBC450_metagenomics$ mkdir kraken2
+ctz6963@curie:~/PBC450_metagenomics$ mv results_* kraken2/
+ctz6963@curie:~/PBC450_metagenomics$ cd
+ctz6963@curie:~$ cp ~/run_metagenomics_all.sh ~/run_metagenomics_minimap_all.sh
+ctz6963@curie:~$ emacs run_metagenomics_minimap_all.sh
+ctz6963@curie:~$ emacs run_metagenomics_minimap_all.sh
+
+File Edit Options Buffers Tools Sh-Script Help                                                    
+#!/bin/sh                                                                                         
+
+#Bioinformatics workflow for PBC450 metagenomics class                                            
+
+#make a directory for our work today                                                              
+mkdir ~/PBC450_metagenomics
+
+#move into the new directory                                                                      
+cd PBC450_metagenomics/
+
+#copys some files we will need                                                                    
+#cp -r /data/Classes/2026/PBC450/phyloseq .                                                       
+
+#run the metagenomics nextflow pipeline on the 16S data                                           
+screen -L nextflow run epi2me-labs/wf-16s \
+       --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_\
+e6ac6ef3/fastq_pass/ \
+       --classifier minimap2  \
+       --database_set ncbi_16s_18s \
+       --min_len 800 \
+       --max_len 2000  \
+       --out_dir minimap_results_16S \
+       -profile standard \
+       --sample_sheet /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FB\
+G32207_e6ac6ef3/samples_template16S.csv \
+       --include_read_assignments
+
+#run the metagenomics nextflow pipeline on the ITS1 data                                          
+screen -L nextflow run epi2me-labs/wf-16s \
+       --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_\
+e6ac6ef3/fastq_pass/ \
+       --classifier minimap2  \
+       --database_set ncbi_16s_18s_28s_ITS \
+       --min_len 300 \
+       --max_len 2000  \
+       --out_dir minimap_ results_ITS \
+       -profile standard \
+       --sample_sheet /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FB\
+G32207_e6ac6ef3/samples_templateITS.csv \
+       --include_read_assignments
+
+
+
+
+
+
+
+
+
+
+
+
+-UU-:**--F1  run_metagenomics_minimap_all.sh   All L33    (Shell-script[sh]) ---------------------
+
